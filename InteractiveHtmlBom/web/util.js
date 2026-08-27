@@ -35,6 +35,25 @@ function writeStorage(key, value) {
   }
 }
 
+function getNoteKeyFromRefs(references) {
+  if (!references || !references.length) return "";
+  return references.map(r => r[0]).sort().join(",");
+}
+
+function getBomNoteForRefs(references) {
+  return settings.bomNotes[getNoteKeyFromRefs(references)] || "";
+}
+
+function setBomNoteForRefs(references, note) {
+  var key = getNoteKeyFromRefs(references);
+  if (note) {
+    settings.bomNotes[key] = note;
+  } else {
+    delete settings.bomNotes[key];
+  }
+  writeStorage("bomNotes", JSON.stringify(settings.bomNotes));
+}
+
 function fancyDblClickHandler(el, onsingle, ondouble) {
   return function () {
     if (el.getAttribute("data-dblclick") == null) {
@@ -83,8 +102,12 @@ function saveBomTable(output) {
       let val = '';
       for (var node of cell.childNodes) {
         if (node.nodeName == "INPUT") {
-          if (node.checked) {
-            val += '✓';
+          if (node.type == "checkbox") {
+            if (node.checked) {
+              val += '✓';
+            }
+          } else {
+            val += node.value;
           }
         } else if ((node.nodeName == "MARK") || (node.nodeName == "A")) {
           val += node.firstChild.nodeValue;
@@ -433,6 +456,7 @@ function overwriteSettings(newSettings) {
   for (var checkbox of settings.checkboxes) {
     writeStorage("checkbox_" + checkbox, settings.checkboxStoredRefs[checkbox]);
   }
+  writeStorage("bomNotes", JSON.stringify(settings.bomNotes));
   writeStorage("markWhenChecked", settings.markWhenChecked);
   padsVisible(settings.renderPads);
   document.getElementById("padsCheckbox").checked = settings.renderPads;
@@ -512,6 +536,7 @@ var settings = {
   columnOrder: [],
   hiddenColumns: [],
   netColors: {},
+  bomNotes: {},
 }
 
 function initDefaults() {
@@ -584,7 +609,7 @@ function initDefaults() {
   initBooleanSetting("highlightRowOnClick", false, "highlightRowOnClickCheckbox", setHighlightRowOnClick);
   initBooleanSetting("darkmode", config.dark_mode, "darkmodeCheckbox", setDarkMode);
 
-  var fields = ["checkboxes", "References"].concat(config.fields).concat(["Quantity"]);
+  var fields = ["checkboxes", "References"].concat(config.fields).concat(["Quantity", "Notes"]);
   var hcols = JSON.parse(readStorage("hiddenColumns"));
   if (hcols === null) {
     hcols = [];
@@ -612,6 +637,8 @@ function initDefaults() {
   initBooleanSetting("offsetBackRotation", config.offset_back_rotation, "offsetBackRotationCheckbox", setOffsetBackRotation);
 
   settings.netColors = JSON.parse(readStorage("netColors")) || {};
+
+  settings.bomNotes = JSON.parse(readStorage("bomNotes")) || {};
 }
 
 // Helper classes for user js callbacks.

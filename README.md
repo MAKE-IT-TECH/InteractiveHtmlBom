@@ -1,3 +1,22 @@
+## MAKE IT fork
+
+This is [MAKE IT](https://make-it.tech)'s fork of the upstream
+[openscopeproject/InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom)
+plugin. Upstream is unmodified on `master`; our additions live on
+`mkit-custom` (long-lived integration branch, updated from `upstream/master`
+as needed) and get developed on short-lived `feature/*` branches merged into
+it via pull request.
+
+**Additions over upstream:**
+- **Notes column**: a free-text per-row note field in the BOM table, persisted
+  in the browser (part of the same settings object used by the existing
+  Export/Import Settings feature, so notes travel with a `.settings.json`
+  export). Included automatically when exporting the BOM as CSV/TXT/clipboard.
+
+To update from upstream: `git fetch upstream && git checkout mkit-custom && git merge upstream/master`.
+
+---
+
 # Interactive HTML BOM plugin for KiCad
 ## Supports EasyEDA, Eagle, Fusion360 and Allegro PCB designer
 

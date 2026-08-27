@@ -623,6 +623,14 @@ function populateBomHeader(placeHolderColumn = null, placeHolderElements = null)
         tr.appendChild(createColumnHeader("Quantity", "quantity", (a, b) => {
           return a.length - b.length;
         }));
+      } else if (column === "Notes") {
+        tr.appendChild(createColumnHeader("Notes", "notes", (a, b) => {
+          var na = getBomNoteForRefs(a);
+          var nb = getBomNoteForRefs(b);
+          if (na > nb) return 1;
+          if (na < nb) return -1;
+          return 0;
+        }));
       } else {
         // Other fields
         var i = config.fields.indexOf(column);
@@ -727,6 +735,17 @@ function populateBomBody(placeholderColumn = null, placeHolderElements = null) {
           // Quantity
           td = document.createElement("TD");
           td.textContent = references.length;
+          tr.appendChild(td);
+        } else if (column === "Notes") {
+          td = document.createElement("TD");
+          var notesInput = document.createElement("input");
+          notesInput.type = "text";
+          notesInput.classList.add("notes-cell");
+          notesInput.value = getBomNoteForRefs(references);
+          notesInput.onchange = function () {
+            setBomNoteForRefs(references, this.value);
+          };
+          td.appendChild(notesInput);
           tr.appendChild(td);
         } else {
           // All the other fields

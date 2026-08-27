@@ -260,6 +260,18 @@ canvas:active {
   width: 65px;
 }
 
+.bom .notes {
+  width: 15%;
+}
+
+.bom .notes-cell {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+
 .bom th .sortmark {
   position: absolute;
   right: 1px;
