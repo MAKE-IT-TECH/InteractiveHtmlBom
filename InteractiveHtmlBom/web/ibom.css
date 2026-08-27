@@ -266,10 +266,18 @@ canvas:active {
 
 .bom .notes-cell {
   width: 100%;
-  border: none;
-  background: transparent;
+  box-sizing: border-box;
+  border: 1px solid #999;
+  background: white;
   font: inherit;
-  color: inherit;
+  color: #222;
+  padding: 2px 4px;
+}
+
+.dark .bom .notes-cell {
+  background: #333;
+  border: 1px solid #666;
+  color: #eee;
 }
 
 .bom th .sortmark {
