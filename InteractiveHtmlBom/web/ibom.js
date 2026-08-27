@@ -956,8 +956,10 @@ function populateMetadata() {
   document.getElementById("stats-smd-pads-total").innerHTML = pads_f + pads_b;
   document.getElementById("stats-th-pads").innerHTML = pads_th;
   // Update version string
+  // Full version string (not truncated to major.minor) so fork builds
+  // (e.g. v2.11.1-mkit.1) are distinguishable from upstream at a glance.
   document.getElementById("github-link").innerHTML = "InteractiveHtmlBom&nbsp;" +
-    /^v\d+\.\d+/.exec(pcbdata.ibom_version)[0];
+    pcbdata.ibom_version;
 }
 
 function changeBomLayout(layout) {

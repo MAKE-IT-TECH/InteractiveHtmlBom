@@ -919,7 +919,7 @@ class InteractiveHtmlBomPlugin(pcbnew.ActionPlugin, object):
 
     def __init__(self):
         super(InteractiveHtmlBomPlugin, self).__init__()
-        self.name = "Generate Interactive HTML BOM"
+        self.name = "Generate Interactive HTML BOM (MAKE IT fork)"
         self.category = "Read PCB"
         self.pcbnew_icon_support = hasattr(self, "show_toolbar_button")
         self.show_toolbar_button = True
