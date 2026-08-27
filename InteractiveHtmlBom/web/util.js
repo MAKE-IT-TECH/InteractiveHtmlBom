@@ -497,7 +497,40 @@ function overwriteSettings(newSettings) {
   changeBomLayout(settings.bomlayout);
 }
 
-function saveFile(filename, blob) {
+async function saveFile(filename, blob) {
+  // File System Access API: lets the user pick the destination folder via
+  // a native picker. Only available on Chromium browsers, and only when
+  // the page isn't loaded from file:// (serve it over http(s) to use this).
+  // Falls back to the regular download (browser's default downloads
+  // folder) everywhere else, so this never breaks anything, it's a
+  // progressive enhancement only.
+  if (window.showSaveFilePicker) {
+    try {
+      var opts = {suggestedName: filename};
+      if (blob.type) {
+        var dotIndex = filename.lastIndexOf(".");
+        var ext = dotIndex >= 0 ? filename.slice(dotIndex) : "";
+        opts.types = [{
+          description: blob.type,
+          accept: {[blob.type]: [ext]},
+        }];
+      }
+      var handle = await window.showSaveFilePicker(opts);
+      var writable = await handle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+      return;
+    } catch (e) {
+      if (e.name === "AbortError") {
+        // User cancelled the picker, do nothing (matches native <a
+        // download> behaviour, which has no cancel concept but this is
+        // the closest equivalent).
+        return;
+      }
+      // Unexpected error (e.g. permission denied): fall through to the
+      // regular download instead of failing silently.
+    }
+  }
   var link = document.createElement("a");
   var objurl = URL.createObjectURL(blob);
   link.download = filename;
