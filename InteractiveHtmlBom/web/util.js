@@ -385,7 +385,12 @@ function saveSettings() {
 function loadSettings() {
   var input = document.createElement("input");
   input.type = "file";
-  input.accept = ".settings.json";
+  // macOS Chrome/WebKit's native file picker doesn't reliably match
+  // compound extensions like ".settings.json" (no registered UTI for it),
+  // so files get greyed out and can't be selected. ".json" alone is a
+  // recognized type; the actual validation already happens below by
+  // checking newSettings.type, so relaxing this is safe.
+  input.accept = ".json,.settings.json";
   input.onchange = function (e) {
     var file = e.target.files[0];
     var reader = new FileReader();
