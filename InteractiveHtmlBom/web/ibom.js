@@ -293,6 +293,12 @@ function netColorChangeHandler(net) {
   }
 }
 
+function bomNoteChangeHandler(references) {
+  return (event) => {
+    setBomNoteForRefs(references, event.target.value);
+  }
+}
+
 function netColorRightClick(net) {
   return (event) => {
     if (event.button == 2) {
@@ -742,9 +748,7 @@ function populateBomBody(placeholderColumn = null, placeHolderElements = null) {
           notesInput.type = "text";
           notesInput.classList.add("notes-cell");
           notesInput.value = getBomNoteForRefs(references);
-          notesInput.onchange = function () {
-            setBomNoteForRefs(references, this.value);
-          };
+          notesInput.onchange = bomNoteChangeHandler(references);
           td.appendChild(notesInput);
           tr.appendChild(td);
         } else {
@@ -1232,10 +1236,16 @@ document.onkeydown = function (e) {
       }
       break;
     case "ArrowUp":
+      if (document.activeElement.type == "text") {
+        return;
+      }
       highlightPreviousRow();
       e.preventDefault();
       break;
     case "ArrowDown":
+      if (document.activeElement.type == "text") {
+        return;
+      }
       highlightNextRow();
       e.preventDefault();
       break;
