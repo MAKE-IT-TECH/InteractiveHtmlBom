@@ -658,9 +658,15 @@ function initDefaults() {
   if (cord === null) {
     cord = fields;
   } else {
-    cord = cord.filter(e => fields.includes(e));
-    if (cord.length != fields.length)
-      cord = fields;
+    // Compare the *set* of fields, not just the count: if the same number
+    // of fields happens to be stored (e.g. one custom field swapped for
+    // another, same length), a length-only check wouldn't notice the
+    // field set actually changed and would silently drop the new one.
+    var fieldsSet = new Set(fields);
+    var cordSet = new Set(cord);
+    var sameFieldSet = cordSet.size === fieldsSet.size &&
+      fields.every(f => cordSet.has(f));
+    cord = sameFieldSet ? cord.filter(e => fields.includes(e)) : fields;
   }
   settings.columnOrder = cord;
 
